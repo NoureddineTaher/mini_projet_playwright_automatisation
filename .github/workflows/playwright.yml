@@ -141,7 +141,7 @@ jobs:
 
           subject: "✅ Succès - Pipeline Playwright - ${{ github.repository }}"
 
-          to: noureddine.taher1993@gmail.com
+          to: noureddine_taher@yahoo.com
 
           from: GitHub Actions
 
@@ -199,7 +199,7 @@ jobs:
 
           subject: "❌ Échec - Pipeline Playwright - ${{ github.repository }}"
 
-          to: noureddine.taher1993@gmail.com
+          to: noureddine_taher@yahoo.com
 
           from: GitHub Actions
 
