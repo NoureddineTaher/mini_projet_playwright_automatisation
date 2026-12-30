@@ -64,6 +64,7 @@ jobs:
   # ============================================================
   test_ui:
     needs: test_api
+    if: ${{ !cancelled() }}
     timeout-minutes: 60
     runs-on: ubuntu-latest
 
@@ -90,7 +91,7 @@ jobs:
         run: npx playwright test
 
       - name: Upload Playwright report
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages
@@ -101,6 +102,9 @@ jobs:
   # ============================================================
   deploy:
     needs: test_ui
+
+    # Publie le rapport même si les tests échouent (hors pull request)
+    if: ${{ !cancelled() && needs.test_ui.result != 'skipped' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
 
     runs-on: ubuntu-24.04
 
@@ -120,7 +124,7 @@ jobs:
   notify_success:
     needs: [test_api, test_ui, deploy]
 
-    if: success()
+    if: ${{ always() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
 
     runs-on: ubuntu-24.04
 
@@ -137,7 +141,7 @@ jobs:
 
           subject: "✅ Succès - Pipeline Playwright - ${{ github.repository }}"
 
-          to: noureddine_taher@yahoo.com
+          to: noureddine.taher1993@gmail.com
 
           from: GitHub Actions
 
@@ -178,7 +182,7 @@ jobs:
   notify_failure:
     needs: [test_api, test_ui, deploy]
 
-    if: failure()
+    if: ${{ always() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
 
     runs-on: ubuntu-24.04
 
@@ -195,7 +199,7 @@ jobs:
 
           subject: "❌ Échec - Pipeline Playwright - ${{ github.repository }}"
 
-          to: noureddine_taher@yahoo.com
+          to: noureddine.taher1993@gmail.com
 
           from: GitHub Actions
 
@@ -205,6 +209,11 @@ jobs:
             Le pipeline Playwright a rencontré une erreur. ❌
 
             Certains tests ou une étape du pipeline ont échoué.
+
+            Résultat par étape :
+            - Tests API : ${{ needs.test_api.result }}
+            - Tests UI : ${{ needs.test_ui.result }}
+            - Publication du rapport : ${{ needs.deploy.result }}
 
             Rapport HTML Playwright :
             https://noureddinetaher.github.io/mini_projet_playwright_automatisation/
