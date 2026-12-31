@@ -24,7 +24,7 @@ jobs:
   # ============================================================
   test_api:
     timeout-minutes: 10
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     env:
       BASE_URL_API: https://jsonplaceholder.typicode.com
@@ -66,7 +66,7 @@ jobs:
     needs: test_api
     if: ${{ !cancelled() }}
     timeout-minutes: 60
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     env:
       BASE_URL_API: https://jsonplaceholder.typicode.com
@@ -167,8 +167,8 @@ jobs:
             Commit :
             ${{ github.sha }}
 
-            Date d'exécution :
-            ${{ github.event.head_commit.timestamp || github.run_started_at }}
+            Numéro d'exécution :
+            ${{ github.run_number }}
 
             Cordialement,
 
