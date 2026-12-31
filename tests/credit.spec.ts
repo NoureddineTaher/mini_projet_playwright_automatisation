@@ -18,12 +18,7 @@ test.describe('Validation du formulaire de Crédit Izicarte', () => {
     await creditPage.openAccount();
   });
 
-
-  // ============================================================
-  // TC-02 : CODE POSTAL INVALIDE
-  // ============================================================
-
-  test('TC-02 : devrait afficher une erreur pour un code postal invalide', async () => {
+  test('TC-01 : devrait afficher une erreur pour un code postal invalide', async () => {
 
     await creditPage.fillPostalCode(
       testData.invalidData.postalCode,
@@ -39,11 +34,8 @@ test.describe('Validation du formulaire de Crédit Izicarte', () => {
     await expect(creditPage.continueBtn).toBeDisabled();
   });
 
-  // ============================================================
-  // TC-03 : EMAIL INVALIDE
-  // ============================================================
-
-  test("TC-03 : devrait bloquer la validation si l'email est mal formé", async () => {
+  
+  test("TC-02 : devrait bloquer la validation si l'email est mal formé", async () => {
 
     await test.step('Saisir le code postal', async () => {
       await creditPage.fillPostalCode(
@@ -89,11 +81,8 @@ test.describe('Validation du formulaire de Crédit Izicarte', () => {
     });
   });
 
-  // ============================================================
-  // TC-04 : UTILISATEUR MINEUR
-  // ============================================================
 
-  test("TC-04 : devrait afficher une erreur si l'utilisateur est mineur", async () => {
+  test("TC-03 : devrait afficher une erreur si l'utilisateur est mineur", async () => {
 
     await test.step('Passer les étapes préalables', async () => {
       await creditPage.fillPostalCode(
